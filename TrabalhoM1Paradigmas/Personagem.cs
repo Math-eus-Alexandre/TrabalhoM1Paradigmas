@@ -15,8 +15,8 @@ namespace TrabalhoM1Paradigmas
         public Personagem(string name, int lvl = 1) {
             this._name = name;
             this._lvl = lvl;
-            this._life = _lvl * 10;
-            this._attack = _lvl * 2;
+            this._life = 100;
+            this._attack = 1;
         }
         public string getName()
         {
@@ -25,12 +25,24 @@ namespace TrabalhoM1Paradigmas
         public int getLvl() {
             return this._lvl;
         }
-        public void lvlUp()
+        protected void setLvl(int level)
         {
-            this._lvl = this._lvl + 1;
+            this._lvl = level;
+        }
+        public virtual void lvlUp()
+        {
+            this.setLvl(this._lvl + 1);
+            this.setLife(this._life + (this._lvl * 10));
+            this.setAttack(this._attack +  (this._lvl));
+            Console.WriteLine(this.getName() + " Subiu para o level " + this.getLvl());
         }
 
-        protected int getLife() {
+        public void setAttack(int attack)
+        {
+            this._attack = attack;
+        }
+
+        public int getLife() {
             return this._life;
         }
         protected void setLife(int life) {
@@ -41,11 +53,12 @@ namespace TrabalhoM1Paradigmas
             this.setLife(getLife() - dammage);
         }
 
-        public void basicAttack(Personagem alvo)
+        public virtual void basicAttack(Personagem alvo)
         {
             int dammage = this._attack * 2;
             alvo.takeDammage(dammage);
-            Console.WriteLine(this.getName() + " atacou " + alvo.getName() + " com um ataque básico, causando " + dammage + "de dano.");
+            Console.WriteLine(this.getName() + " atacou " + alvo.getName() + " com um ataque básico, causando " + dammage + " de dano.");
+            Console.WriteLine(alvo.getName() + " está com " + alvo.getLife() + " pontos de vida.");
         }
     }
 }
