@@ -49,6 +49,15 @@ namespace TrabalhoM1Paradigmas
             this._life = life;
         }
 
+        public void usePotion(Potion potion)
+        {
+            int healAmount = potion.usePotion();
+
+            this.setLife(this.getLife() + healAmount);
+
+            Console.WriteLine(this.getName() + " usou uma poção e recuperou " + healAmount + " de vida e está com " + getLife() + " de HP");
+        }
+
         public void takeDammage(int dammage) {
             this.setLife(getLife() - dammage);
         }
